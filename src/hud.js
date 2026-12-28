@@ -1,6 +1,7 @@
 // ---------- panel, ukazatele a mapka ----------
 // ---- ovládací prvky a mapka
 function panel(on, t) {
+  garKonec();
   $('pan').hidden = !on;
   $('pan').classList.remove('ceka');
   $('ubtn').setAttribute('aria-expanded', on);
@@ -65,7 +66,8 @@ function hraHud(dt = 0, X = 0, Z = 0) {
     if (b && !q) p = tlAkce(b[3]);
     else if (q) p = tlAkce('nastoupit');
   }
-  if (!p && h.au && !m && h.kam && h.kam[1] > -500 && k2(X, Z, ...h.kam) < 28)
+  if (!p && garProc()) p = 'Klepni sem a uprav si auto';
+  if (!p && h.au && !m && !garJede() && h.kam && h.kam[1] > -500 && k2(X, Z, ...h.kam) < 28)
     p = 'Zaparkuj, vystup' + (mysl() ? ' (E)' : '') + ' a vejdi do kruhu';
   if (!p && dum && !dum.hra && !h.akt) p = mysl() ? 'Ven se jde dveřmi nebo klávesou R' : 'Klepni sem a jsi venku';
   txt('hzpr', p);

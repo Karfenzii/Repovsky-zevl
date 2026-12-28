@@ -233,10 +233,14 @@ function hraciKresli(h, dt) {
   if (G.parent !== S) S.add(G);
   G.visible = !auto;
   if (auto) {
-    if (h.auto && h.auto.druh_ !== druh) hraciAutoPryc(h);
+    const la = druh == 'hatch' && h.la ? h.la.join() : '';
+    if (h.auto && (h.auto.druh_ !== druh || h.auto.la_ !== la)) hraciAutoPryc(h);
     if (!h.auto) {
       h.auto = ozivit(vuz(h.barva, druh));
       h.auto.userData = { l: { bus: 11, kamion: 12, traktor: 4.6 }[druh] || 4.5 };
+      h.auto.la_ = la;
+      // původní lak nechá autu barvu hráče
+      if (la) garVzhled(h.auto, h.la[0], h.la[1], !h.la[0] && h.barva);
       h.toc = 0;
     }
     const q = h.auto;

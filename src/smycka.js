@@ -162,6 +162,7 @@ function snimek(ms) {
     mistoUloz();
   }
   skupKrok(da);
+  garKam();
   // stíny jdou s kamerou
   const c = pes || hra ? cam.position : orb.target,
     r =
@@ -179,6 +180,7 @@ function snimek(ms) {
   if (!pes && !hra) znacKrok();
   lampyKrok();
   ren.render(dum ? dum.sc : scene, cam);
+  garKamZpet();
   ipVyp();
 }
 // přechod mezi stavem Dnes a Návrh

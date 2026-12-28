@@ -34,6 +34,7 @@ const MISTA2 = [
   ['Výroba sedaček', 'Magna, červený vchod na východě u I/16', 762.2, -451.7],
   ['Preymesser: svitky plechu', 'hala s jeřábem a vlečkou', 194.62, -474.4],
   ['Vlaková zastávka', 'přístřešek a nástupiště, vlak tu staví', ...ZASM],
+  ['Garáž', 'laky, kola a silnější motor, u hřiště', 420.8, 126.1],
 ];
 // dítěti se nabízí jen to, co si tam smí koupit
 const MISTA2_D = ['rohlík a kofola na návsi', 'na Rko na kofolu a guláš'],
@@ -1501,6 +1502,7 @@ function bodBlizko() {
   if (!h.mise) for (const id in HALY) B.push([HALY[id].dv[0], HALY[id].dv[1], 1.4, HALY[id].vstup, () => haVstup(id), 1]);
   if (!h.mise)
     B.push(
+      [garMisto().x, garMisto().z, 1.6, GAR_T, garaz, 1],
       ...HOUPZ.map((q, i) => [
         HOUPX + 1.3,
         q,
@@ -1566,7 +1568,13 @@ function kamDal(i) {
     zr +
       'Mapka tě vede: ' +
       MISTA2[i][0] +
-      (i == 5 ? '. Vjeď tam autem.' : h.au ? '. Vystup z auta a vejdi do kruhu.' : '. Vejdi do kruhu.'),
+      (i == 5
+        ? '. Vjeď tam autem.'
+        : garJede()
+          ? '. Zastav v kruhu.'
+          : h.au
+            ? '. Vystup z auta a vejdi do kruhu.'
+            : '. Vejdi do kruhu.'),
     4,
   );
 }

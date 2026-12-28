@@ -260,7 +260,7 @@ function volneMisto(x, z, r, l, od = 0.3) {
 }
 
 // ---- krok jízdy
-const parAuta = q => (q.userData.l > 6 ? KAMION_ : q.druh_ == 'traktor' ? TRAKTOR_ : AUTO_),
+const parAuta = q => (q === moje ? garMotor() : q.userData.l > 6 ? KAMION_ : q.druh_ == 'traktor' ? TRAKTOR_ : AUTO_),
   povrch = (x, z, dr) => (dr ? PLAC : naTrave(x, z) ? TRAVA : ASFALT);
 // kruhy podél auta pro srážky aut mezi sebou
 const kruhyAuta = (x, z, r, l) => {

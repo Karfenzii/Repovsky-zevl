@@ -31,6 +31,7 @@ const T={
  avatar:[/zlomyslná data true/,/výchozí postava true/,/hra stojí true/,/jméno nehýbe hrou true/,/klávesnice true/,/tažení otáčí true/,/krok zpět true/,/záběry true/,/Esc zahodí true/,/vymění postavu true/,/auto, let, Radnice true/,/paměť drží true/,/po načtení zůstane true/,/nechá postavu true/,/vadný zápis true/,/z nabídky true/,/náhodně true/,/^okno true/m,/zrušit true/],
  bourani:[/ťuknutí nic true/,/čelo true druhé auto bok true vlastní materiál true/,/víc true nejvíc 0,5 m true/,/R opraví true/,/vrak nejede true \(po [5-9] ranách\)/,/vrak má hlášku true, brzdí true, vystoupit true/,/R vrak spraví true/],
  penezenka:[/popisek akce true/,/nabídka se zavře true/,/kornout v dlani true/,/pivo v ruce true/,/pivo u stolu true/,/^výpis true/m,/okno výpisu true/,/zpět do volného pohybu true/,/úkol ve výpisu true/,/dítě má kofolu true/,/výpis z pauzy true/],
+ garaz:['místo sedí','vjezd otevře','zkoušení zdarma','znovu klepnutím','lak koupen','střídání zdarma','kola koupena','bez peněz nic','motor koupen','ve výpisu','koupit je vidět','motor zrychlí','po síti','po načtení zůstane','pěšky přistaví','vadný zápis'].map(t=>new RegExp('^'+t+' true','m')),
  zmrzlina:[/nabídka true/,/nákup true/,/v ruce true/,/dojedeno true/,/bez peněz true/,/zavřeno true/,/dítě true/,/tvary true/,/plot true/,/provoz jezdí true/],
  narozi:[/ploty na nárožích true/,/nic ve vozovce true/,/zvonička true/,/socha true/,/ulicemi se projede true/],
  zpet:[/okno zavřeno true/,/z okna pauza true/,/z pauzy hra true/,/tlačítko true/,/postava true/,/stránka zůstala true/],

@@ -3,6 +3,7 @@
 // v formát, a avatar a av jeho pořadí, p pohyb, i ostatní, g gesto [pořadí, druh nebo -1], z rychlá zpráva [pořadí, číslo].
 // p = celá čísla v poměrech SIT_P: [čas ms, stav, x, y, z, otočení, rychlost, póza, běh, hlava, předklon, náklon, volant, kolébání, brzda],
 //     všechno absolutní, nuly na konci se vynechají (chůze kolem 45 B). Při stání se neposílá nic.
+// la = [lak, kola] vlastního auta z garáže, popis v garaz.js
 // o = odkopnuté popelnice, popis v popelnice.js
 // i = [pauza, opilost 0-3, drží 0 nic 1 cigáro 2 pivo, druh vozu, uvnitř]
 // Co přijde od ostatních, je nedůvěryhodné: projde jen sitVzor, sitCele a avatarOver.
@@ -158,6 +159,8 @@ function sitKrok(hned) {
   if (i.join() !== sitMoje.i?.join()) Z.i = i;
   const d = promackyVen(h?.au);
   if (d.join() !== (sitMoje.d || []).join()) Z.d = d;
+  const la = garVen(h?.au);
+  if (la?.join() !== sitMoje.la?.join()) Z.la = la;
   // po zastavení se poloha jednou zopakuje, kdyby se poslední zpráva ztratila; pak je ticho
   if (P !== sitText) sitZnovu = 0;
   if (P !== sitText || (!sitZnovu && t - sitPosl > 400 && (sitZnovu = 1))) Z.p = [Math.round(t), ...p];
@@ -265,6 +268,7 @@ function sitPrijmi(q) {
     h.uvnitr = sitCele(i[4], HA_KODY.length) ? i[4] : 0; // 1 Radnice, dál haly podle HA_KODY
   }
   h.de = P.d;
+  h.la = garOver(P.la); // lak a kola z garáže
   h.o = P.o; // odkopnuté popelnice, ověřuje popOver
   h.l = P.l; // ohnuté lampy, ověřuje lamPrijmi
   if (sitDalsi(P.g) && P.g[0] !== h.gN) {

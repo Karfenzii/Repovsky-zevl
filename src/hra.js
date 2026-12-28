@@ -197,6 +197,8 @@ function hraStart() {
     moje = vuz('#c30f71', 'hatch');
     moje.userData = { l: 4.5, moje: 1 };
     scene.add(moje);
+    garNasad();
+    garCedule();
     svet = new THREE.SpotLight(0xfff0cf, 0, 60, 0.5, 0.6, 1);
     svet.visible = false;
     scene.add(svet, svet.target);
@@ -583,7 +585,8 @@ function hraOvladani() {
   };
   $('hzpr').onclick = () => {
     const t = $('hzpr').textContent;
-    if (hra && !hra.au && /Klepni sem/.test(t)) navrat();
+    if (hra?.au && garProc()) garaz();
+    else if (hra && !hra.au && /Klepni sem/.test(t)) navrat();
     else if (hra && t && t == vyzva) akce();
   };
   $('hkc').onclick = () => hra && !hra.akt && !hra.pauza && vypis();

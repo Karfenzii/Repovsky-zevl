@@ -78,6 +78,7 @@ const AKCK = [
   [/fotbálek/, 'Hrát fotbal'],
   [/^co je to/, 'Co je to'],
   [/^začít/, 'Začít'],
+  [/^upravit auto/, 'Garáž'],
 ];
 const akceKr = t => (AKCK.find(q => q[0].test(t)) || [0, t[0].toUpperCase() + t.slice(1).split(' ')[0]])[1];
 // co tlačítko udělá, když jde hráč pěšky: [popisek, funkce], nebo null

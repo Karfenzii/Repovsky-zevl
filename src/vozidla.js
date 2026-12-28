@@ -3,7 +3,11 @@
 const vozM = {};
 let vozH, vozB, vozT, vozN;
 // kola v shaderu: ko = střed kola (x, y = poloměr, z) a 1 u řízené nápravy; uk = natočení předních kol, ujetá dráha, náklon a klopení nástavby
-const KOLA = `attribute vec4 ko;uniform vec4 uk;uniform vec4 de[6];varying vec3 vO;varying float vD;
+const KOLA = `attribute vec4 ko;
+#ifdef KOLA_
+varying vec3 vK;
+#endif
+uniform vec4 uk;uniform vec4 de[6];varying vec3 vO;varying float vD;
 vec3 kolo_(vec3 p,vec3 o){if(dl>1.5){float a=uk.y/max(ko.y,.1),c=cos(a),n=sin(a);vec3 d=p-o;d.xy=vec2(c*d.x+n*d.y,c*d.y-n*d.x);
 if(ko.w>.5){float e=cos(uk.x),f=sin(uk.x);d.xz=vec2(e*d.x+f*d.z,e*d.z-f*d.x);}return d+o;}
 float y=p.y-(o.y>0.?.35:0.);return p+vec3(-y*uk.w,p.x*uk.w-p.z*uk.z,y*uk.z);}
@@ -89,8 +93,13 @@ function osobniMat(b, h) {
   m.uk = { value: new THREE.Vector4(0, 0, 0, 0) }; /* Vector4 má jinak w = 1 */
   m.us = { value: new THREE.Vector2() };
   m.de = { value: Array.from({ length: PROMACEK }, () => new THREE.Vector4(0, 0, 0, 0)) };
+  // kola z garáže: barva a počet paprsků, zapíná je define KOLA_
+  m.kb = { value: new THREE.Color() };
+  m.kn = { value: 5 };
   m.onBeforeCompile = q => {
     q.uniforms.de = m.de;
+    q.uniforms.kb = m.kb;
+    q.uniforms.kn = m.kn;
     q.uniforms.sviti = sviti;
     q.uniforms.uk = m.uk;
     q.uniforms.us = m.us;
@@ -103,13 +112,16 @@ function osobniMat(b, h) {
       )
       .replace(
         '#include <begin_vertex>',
-        '#include <begin_vertex>\nvO=position;transformed=kolo_(position+mo_,dl>1.5?ko.xyz:vec3(0.,1.,0.));',
+        '#include <begin_vertex>\nvO=position;transformed=kolo_(position+mo_,dl>1.5?ko.xyz:vec3(0.,1.,0.));\n#ifdef KOLA_\nvK=vec3((position.xy-ko.xy)/max(ko.y,.1),dl>1.5?1.:0.);\n#endif',
       );
     q.fragmentShader = q.fragmentShader
       .replace(
         '#include <common>',
         `#include <common>
 uniform float sviti;uniform vec2 us;uniform sampler2D mk;varying vec3 vO;varying float vD;
+#ifdef KOLA_
+varying vec3 vK;uniform vec3 kb;uniform float kn;
+#endif
 float ha_(vec3 p){return fract(sin(dot(p,vec3(12.99,78.23,37.72)))*4375.5);}
 float sum_(vec3 p){vec3 i=floor(p),f=fract(p);f*=f*(3.-2.*f);vec2 e=vec2(0.,1.);
 return mix(mix(mix(ha_(i),ha_(i+e.yxx),f.x),mix(ha_(i+e.xyx),ha_(i+e.yyx),f.x),f.y),mix(mix(ha_(i+e.xxy),ha_(i+e.yxy),f.x),mix(ha_(i+e.xyy),ha_(i+e.yyy),f.x),f.y),f.z);}`,
@@ -117,6 +129,10 @@ return mix(mix(mix(ha_(i),ha_(i+e.yxx),f.x),mix(ha_(i+e.xyx),ha_(i+e.yyx),f.x),f
       .replace(
         '#include <map_fragment>',
         `vec4 tx=texture2D(map,vUv),mm=texture2D(mk,vUv);diffuseColor.rgb=mix(tx.rgb,diffuseColor.rgb*tx.rgb*1.12,smoothstep(.4,.6,mm.r));
+#ifdef KOLA_
+float kr_=vK.z>.5?length(vK.xy):9.;if(kr_<.72){float ka_=abs(fract(atan(vK.y,vK.x)*kn/6.28318+.5)-.5)*6.28318/kn*kr_,kp_=max(max(smoothstep(.58,.61,kr_),1.-smoothstep(.17,.2,kr_)),1.-smoothstep(.62/kn,.62/kn+.03,ka_));
+diffuseColor.rgb=mix(vec3(.012),kb,kp_*(1.-smoothstep(.69,.72,kr_)));mm=vec4(0.,.75*kp_,0.,1.);}
+#endif
 float od_=0.;if(vD>.02){od_=smoothstep(.55,.95,vD*.8+.75*(sum_(vO*vec3(5.,13.,5.))*.6+sum_(vO*vec3(17.,41.,17.))*.4)-.2);diffuseColor.rgb=mix(diffuseColor.rgb*(1.-.25*vD),vec3(.17,.16,.155),od_*.85);}`,
       )
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=1.-mm.g*.93*(1.-od_*.8);')

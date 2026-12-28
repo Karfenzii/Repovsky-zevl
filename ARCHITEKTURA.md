@@ -62,6 +62,7 @@ three.js r147 (UMD z CDN), bez enginu. Uživatel hraje na počítači se slabou 
 - `src/doplnky.js`: domy čp. 93, 96, 162, 163, 184, 218 a 226 podle pohledů z ulice, vstup do továrny u čp. 184 a čistírna odpadních vod. `doplnkyData()` upraví data před stavbou (přidá domy 372 a 373), `PLOTYC` jsou čáry plotů zleva doprava při pohledu z ulice, `doplnky(o)` kreslí zbytek.
 - `src/letak.js`: mini přehrada na Klenici (`JEZ`, `jezV` zvedá hladinu ve `voda.js`) a Leťák: síť se třemi vchody (`SITH`), osvětlení a stroje na cvičení.
 - `src/hrbitov.js`: hřbitov ve vlastní soustavě `HRB` (počátek severozápadní roh). Náhrobky jsou bez jmen a mizí na dálku. Zkouška všech tří: `node tests/run.mjs doplnky`.
+- `src/garaz.js`: garáž před domem 316 v řadě garáží u hřiště. `GAR` jsou laky (`b`), kola (`k`) a motory (`m`) s cenami, nový díl přidej na konec, čísla se ukládají (`garaz`) a chodí po síti (`la`). Lak je barva materiálu, kola kreslí shader ve `vozidla.js` jen s `KOLA_`, motor mění `parAuta` tvého auta. Zkoušený díl zmizí v `garKonec()`, kamera platí jen na dobu vykreslení (`garKam`). Zkouška: `node tests/run.mjs garaz`.
 - Volant: `s.zl` ve `fyzika.js` se dotáčí 0,3 s a s rychlostí má menší doraz; s ruční brzdou a ve smyku je plný a hned, na tom stojí drift.
 
 ## Lampy a sloupy
