@@ -790,6 +790,32 @@ const ZVUKY = {
       zvSum(H, 0, 0, 0.3 * v, 0.008, 'bandpass', 1400, 0.8);
     },
   ],
+  // tenis: struny rakety a dopad míčku na antuku
+  raketa: [
+    0.3,
+    0.34,
+    4,
+    'svet',
+    60,
+    (H, s) => {
+      const v = Math.min(1, 0.35 + s * 0.1);
+      zvTon(H, 520 * zvR(0.95, 1.06), 0, 0, 0.7 * v, 0.022, 'triangle', 330);
+      zvTon(H, 1180, 0, 0, 0.18 * v, 0.03, 'sine', 980);
+      zvSum(H, 0, 0, 0.4 * v, 0.007, 'bandpass', 2100, 0.8);
+    },
+  ],
+  micek: [
+    0.25,
+    0.2,
+    2,
+    'svet',
+    45,
+    (H, s) => {
+      const v = Math.min(1, 0.2 + s * 0.1);
+      zvTon(H, 330, 0, 0, 0.55 * v, 0.018, 'sine', 190);
+      zvSum(H, 0, 0, 0.3 * v, 0.012, 'bandpass', 1700, 0.7);
+    },
+  ],
   obruc: [
     0.9,
     0.3,
@@ -1112,7 +1138,7 @@ function zvUdalosti(z, h, t, stop) {
     koule_.forEach((m, i) => {
       const y = m.position.y,
         v = dt > 0 && dt < 0.2 ? (y - o.my[i]) / dt : 0;
-      if (o.mv[i] < -0.9 && v > -0.2 && !kl.Space) zv('mic', Math.min(5, -o.mv[i]), m.position.x, m.position.z);
+      if (m !== tenMic && o.mv[i] < -0.9 && v > -0.2 && !kl.Space) zv('mic', Math.min(5, -o.mv[i]), m.position.x, m.position.z);
       o.my[i] = y;
       o.mv[i] = v;
     });

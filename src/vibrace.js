@@ -14,6 +14,7 @@ const VIBRACE = {
   popel: s => [Math.min(150, 40 + s * 6)],
   strepy: () => [45, 40, 45],
   kere: () => [35],
+  raketa: () => [35],
   cil: () => [60, 70, 120],
   foto: () => [35],
   klik: () => [30],

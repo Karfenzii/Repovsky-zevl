@@ -71,6 +71,7 @@ const T={
  fyzika:[/fyzika v pořádku/],provoz:[/provoz v pořádku/],jizda:[/jizda v pořádku/],
  pohyb:[/plynule true/,/dojezd .* true/,/ve zdi 0$/m,/vyskok .* true zpet na zemi true/,/stran true/,/v rece pomaleji true/],
  obyvatele:[/^7 h .*true$/m,/^20 h .*true$/m,/navrh na navsi true/,/odskok true mluvi true/,/nejbliz k autu .* true/],
+ tenis:['na kurt od jihu','nabídka u kurtu','síť drží','pletivo drží','plocha volná','výběr soupeře','robot vyhrává','výměny','výplata','rekord','čísla v mezích','bez podání se čeká','konec uklidí'].map(t=>new RegExp('^'+t+' true','m')),
  sport:[/basket Basket: .* true/,/fotbal Fotb.*[1-9]:\d/,/baba Všechny/],
  zak_obedy:[/nabidka Začni tady: Obědy/,/obedy Hotovo/,/hvezdy [123]/],
  zak_pes:[/hleda true/,/sedi jinde true/,/chycen true/,/pes Hotovo.*uklizeno true/],

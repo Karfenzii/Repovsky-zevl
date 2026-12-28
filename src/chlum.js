@@ -352,6 +352,7 @@ function chlum(o) {
     }
   });
   letakSite(sit);
+  tenisSite(sit);
   const nm = new THREE.Mesh(
     geo(N.p, { uv: N.u, col: N.c }),
     new THREE.MeshLambertMaterial({ map: ns, vertexColors: true, transparent: true, side: 2, depthWrite: false }),

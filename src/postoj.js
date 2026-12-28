@@ -374,6 +374,11 @@ function poza(o, kl, f, a, r, d, s, ge, N) {
       R(1, gw, 1.2, 1.95, 0.24, 0.85);
       hy2 = 0.2 * vl(1.4, 0.7) * gw;
     }
+    // tenis: paže i trup vede přímo zápas (tenPoza)
+    if (ge.k == 'tenis') {
+      R(1, gw, ge.p[0], ge.p[1], ge.p[2], ge.p[3]);
+      R(0, gw, ge.p[4], ge.p[5], ge.p[6], ge.p[7]);
+    }
     if (ge.k == 'tlesk') for (const i of [0, 1]) R(i, gw, 0.62, 1.2, 0.12, 0.72 + 0.2 * S(gt * 17));
     if (tw) for (const i of [0, 1]) R(i, tw, 0.75 + 0.55 * S(ry + i * Math.PI), 1.45 + 0.35 * S(2 * ry + i), 0.3, 0.35);
     // naznačí kop
@@ -397,6 +402,7 @@ function poza(o, kl, f, a, r, d, s, ge, N) {
       se * (0.1 + 0.05 * Math.sin(s * 4.1)) -
       g * 0.02 * Math.cos(2 * stoj);
   o[16] = tr + tw * 0.3 * Math.sin(ry) + st * 0.05 * Math.sin(poT * 0.23 + s * 1.9);
+  if (gw && ge.k == 'tenis') o[16] += ge.p[8] * gw;
   o[17] = pr;
   o[18] = hy - o[16] + st * (0.3 * Math.sin(poT * 0.41 + s) * Math.sin(poT * 0.173 + s * 2)) * Math.max(0, 1 - Math.abs(hy) * 4);
   o[19] = hy2 - pr * 0.75 - 0.03 + 0.04 * st * Math.sin(poT * 0.31 + s * 1.3);

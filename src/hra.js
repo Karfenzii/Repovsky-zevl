@@ -520,6 +520,7 @@ function hraObraz(dt) {
     zabPred();
     kameraKrok(dt, X, Z);
     zabKrok(dt);
+    h.akt?.kamera?.(dt);
   }
   smerKrok(dt, X, Z);
   if (h.let) sipky.visible = false;

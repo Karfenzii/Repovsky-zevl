@@ -17,26 +17,32 @@ function dlanKlid(typ) {
   return v.divideScalar(n || 1);
 }
 const DLAN = new THREE.Vector3(),
-  DLN = new THREE.Vector3();
-// stejné otáčení jako postoj() v lide.js, jen pro jeden bod pravé ruky; DLAN je dlaň, DLN směr z dlaně ven
+  DLN = new THREE.Vector3(),
+  DLS = new THREE.Vector3();
+// stejné otáčení jako postoj() v lide.js, jen pro jeden bod pravé ruky; DLAN je dlaň, DLN směr z dlaně ven, DLS směr prstů
 function dlan(g) {
   const m = (g.siT ??= g.children.find(q => q.poz)),
     k = m.kl,
     o = m.poz.array,
     r = (k.ru ??= dlanKlid(TYPY(g.typ))),
     p = [r.x, r.y, r.z],
-    n = [0.25, 0, -0.97];
+    n = [0.25, 0, -0.97],
+    w = [0, -1, 0];
   const toc = (a, b, sa, sb, u) => {
     const c = Math.cos(u),
       s = Math.sin(u),
       x = p[a] - sa,
       y = p[b] - sb,
       e = n[a],
-      f = n[b];
+      f = n[b],
+      i = w[a],
+      j = w[b];
     p[a] = c * x - s * y + sa;
     p[b] = s * x + c * y + sb;
     n[a] = c * e - s * f;
     n[b] = s * e + c * f;
+    w[a] = c * i - s * j;
+    w[b] = s * i + c * j;
   };
   toc(0, 1, k[6], k[7], o[11]);
   toc(2, 0, k.ez, k[6], o[15]);
@@ -47,6 +53,7 @@ function dlan(g) {
   toc(0, 1, k[4], k[5], o[17]);
   DLAN.set(p[0], p[1] + o[20] + m.position.y, p[2] + o[21]);
   DLN.set(...n);
+  DLS.set(...w);
   return DLAN;
 }
 // kde se věc drží: [výš od počátku tvaru, jak daleko od dlaně]
@@ -172,4 +179,5 @@ function podejKrok(dt) {
   }
 }
 // póza hráče, který něco nese nebo si bere
-const neseG = h => h.ge || (h.pod ? h.pod.ge : dum ? (h.pul ? (h.sed ? PIVS : PIVG) : null) : h.zmr > 0 && !h.akt ? ZMRG : null);
+const neseG = h =>
+  h.akt?.ge || h.ge || (h.pod ? h.pod.ge : dum ? (h.pul ? (h.sed ? PIVS : PIVG) : null) : h.zmr > 0 && !h.akt ? ZMRG : null);

@@ -142,7 +142,8 @@ function pesKrok(dt) {
       Math.sin(h.dech * 1.3) * Math.min(0.9, h.prom * 0.5) +
       (h.toc > 0 ? Math.sin(h.dech * 3) * 0.6 : 0);
     const mk = Math.min(1, Math.hypot(f, s));
-    cil = kl.ShiftLeft || kl.ShiftRight ? 6.6 : kou.m > 0 ? (mk < 0.6 ? 0.8 + mk * 3.2 : 2.72 + (mk - 0.6) * 7.2) : 2.6;
+    cil =
+      kl.ShiftLeft || kl.ShiftRight ? 6.6 : kou.m > 0 ? (mk < 0.6 ? 0.8 + mk * 3.2 : 2.72 + (mk - 0.6) * 7.2) : h.akt?.beh || 2.6;
     cil *= (h.sil > 0 ? 1.2 : 1) * (h.kouri > 0 ? 0.85 : 1);
     const brod = h.vys < 0.2 && vRece(h.px, h.pz);
     if (brod) {

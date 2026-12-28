@@ -76,6 +76,7 @@ const AKCK = [
   [/na babu/, 'Hrát babu'],
   [/basket/, 'Hrát basket'],
   [/fotbálek/, 'Hrát fotbal'],
+  [/tenis/, 'Hrát tenis'],
   [/^co je to/, 'Co je to'],
   [/^začít/, 'Začít'],
 ];

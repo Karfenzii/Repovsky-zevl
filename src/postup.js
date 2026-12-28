@@ -35,7 +35,12 @@ const UROVNE = [
 ];
 const urNaz = i => rod(UROVNE[i][1], UROVNE[i][2] || UROVNE[i][1]);
 // pověst = hvězdy za zakázky + navštívená místa návrhu + sportovní výkony
-const SPORT = { basket: [30, 'Basket za 30 bodů'], fotbal: [3, 'Tři góly ve fotbálku'], baba: [25, 'Na babu do 25 s'] };
+const SPORT = {
+  basket: [30, 'Basket za 30 bodů'],
+  fotbal: [3, 'Tři góly ve fotbálku'],
+  baba: [25, 'Na babu do 25 s'],
+  tenis: [12, 'Tenisová výměna na 12 úderů'],
+};
 const secti = o => Object.values(o).reduce((a, b) => a + (+b || 0), 0),
   razitka = () => Object.values(postup.mista).filter(v => v === 3).length,
   povest = () => secti(postup.hv) + razitka() + Object.keys(SPORT).filter(k => (postup.rek[k] || 0) >= SPORT[k][0]).length * 2,

@@ -106,6 +106,7 @@ function pamatky(o) {
   sever(o);
   doplnky(o);
   letak(o);
+  tenis(o);
   hrbitov();
 }
 // velké věci u křižovatek, které v datech nejsou: příhradový stožár vedení, modrý kontejner a kůlna u posledního dvora

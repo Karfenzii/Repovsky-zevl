@@ -34,6 +34,7 @@ const MISTA2 = [
   ['Výroba sedaček', 'Magna, červený vchod na východě u I/16', 762.2, -451.7],
   ['Preymesser: svitky plechu', 'hala s jeřábem a vlečkou', 194.62, -474.4],
   ['Vlaková zastávka', 'přístřešek a nástupiště, vlak tu staví', ...ZASM],
+  ['Tenis', 'antukový kurt mezi domy na východě obce', ...tenB(-14, 0)],
 ];
 // dítěti se nabízí jen to, co si tam smí koupit
 const MISTA2_D = ['rohlík a kofola na návsi', 'na Rko na kofolu a guláš'],
@@ -237,6 +238,7 @@ function zabavaInit() {
         );
       m.receiveShadow = true;
       zab.add(m);
+      return m;
     };
     plo(DRIFT, 0.07, '#77777a');
     plo(VJEZD, 0.06, '#77777a');
@@ -260,6 +262,7 @@ function zabavaInit() {
       0.05,
       '#b8604e',
     );
+    zblizka.push([plo(TENP, 0.05, '#c56a4c'), ...TEN.c, 260]);
     {
       const lp = [],
         cr = (Q, w = 0.09) => {
@@ -312,6 +315,7 @@ function zabavaInit() {
         kz(ku, s * 8.6, 0, 1.8);
         kz(ku, s * 12.8, 0, 6.25, s > 0 ? Math.PI / 2 : -Math.PI / 2, s > 0 ? Math.PI * 1.5 : Math.PI / 2);
       }
+      tenisCary(cr);
       const q = new THREE.Mesh(
         geo(lp),
         new THREE.MeshStandardMaterial({
@@ -380,6 +384,7 @@ function zabavaInit() {
     zblizka.push([q, ...(b ? KU.c : HR.c), 70]);
     return q;
   });
+  tenisInit();
   hraci = [0, 1, 2, 3, 4, 5, 6].map(i => {
     const a = i < 3,
       p = detOblec(
@@ -414,7 +419,7 @@ function zabavaInit() {
 }
 const zaplat = c => {
   if (hra.pen < c) {
-    nabZprava('Na to nemáš, chybí ti ' + kc(c - hra.pen) + '. Vydělej si úkolem, basketem nebo fotbálkem.');
+    nabZprava('Na to nemáš, chybí ti ' + kc(c - hra.pen) + '. Vydělej si úkolem nebo sportem.');
     return false;
   }
   penize(-c, nabCo || 'Nákup');
@@ -1537,6 +1542,7 @@ function bodBlizko() {
     )
   )
     return [0, 0, 0, 'zahrát si basket na Leťáku', basket, 1];
+  if (naTenisu(x, z)) return [0, 0, 0, 'zahrát si tenis', tenisNabidka, 1];
   if (naChlumu(x, z)) return [0, 0, 0, 'zahrát si fotbálek na Chlumu', () => fotbal(HRCH), 1];
   const [u, v] = zHr(x, z);
   // jen uvnitř sítě, jinak by hra přenesla dovnitř i toho, kdo jde kolem

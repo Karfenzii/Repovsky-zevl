@@ -27,6 +27,8 @@ Radnice zvenku (`src/radvenek.js`) a křižovatka u zmrzliny (`src/rohzmr.js`): 
 
 Domy čp. 93, 96, 162, 163, 184, 218 a 226, čistírna (`src/doplnky.js`), přehrada a Leťák (`src/letak.js`) a hřbitov (`src/hrbitov.js`): půdorysy a hranice podle ortofota a katastru ČÚZK (CC BY 4.0), vzhled podle Mapy.com Panoramy a fotek od zadavatele. Snímky ani fotky ve hře nejsou, sloužily jen jako předloha.
 
+Tenisový kurt (`src/tenis.js`): poloha, rozměr a natočení podle ortofota ČÚZK (CC BY 4.0), síť, pletivo, stolička a lavičky jsou typické, ne doložené. Soupeři jsou vymyšlení. Vše je kreslené a počítané v kódu, bez obrázků a nahrávek.
+
 Stánek Zmrzlina Řepov (`src/zmrzlina.js`): poloha a rozměr z ortofota (ČÚZK, CC BY 4.0), provozní doba z cedule na Mapy.com Panoramě, sortiment podle fotek od zadavatele. Snímky sloužily jen jako předloha, kresba na štítu je vlastní, ceny jsou vymyšlené.
 
 Podle fotek z Wikimedia Commons (autor Juandev, 5. 2. 2015, CC BY-SA 3.0) jsou postavené domy v `src/stavby.js`: „Řepov, škola“, „Řepov, dům III“, „Řepov, cihlový dům“ a „Řepov, autobusová zastávka“. Fotky byly jen předloha, v repozitáři ani ve hře nejsou.

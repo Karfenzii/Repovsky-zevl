@@ -220,6 +220,20 @@ const VECI = {
     for (const s of [-1, 1]) sev.push([new THREE.TorusGeometry(R * 0.8, 0.0022, 4, 32), s * R * 0.605, [0, Math.PI / 2, 0]]);
     for (const [g, x, r] of sev) S.d(g, '#1d1a18', 0.2, x, 0, 0, 1, r);
   },
+  // tenisová raketa: počátek je na konci rukojeti, hlava nahoru, výplet v rovině xy
+  raketa(S, b = '#c30f71') {
+    const s = '#23272a',
+      y = 0.52;
+    S.tyc([0, 0, 0], [0, 0.2, 0], 0.017, s, 0.2);
+    for (const e of [-1, 1]) S.tyc([0, 0.19, 0], [e * 0.07, 0.38, 0], 0.009, b, 0.6);
+    S.d(new THREE.TorusGeometry(0.13, 0.011, 6, 26), b, 0.6, 0, y, 0, [1, 1.28, 1]);
+    for (let i = -4; i <= 4; i++) {
+      const q = i * 0.026,
+        k = Math.sqrt(1 - (q / 0.13) ** 2);
+      S.tyc([q, y - 0.166 * k, 0], [q, y + 0.166 * k, 0], 0.0016, '#eef0e6', 0.2, 3);
+      S.tyc([-0.13 * k, y + q * 1.28, 0], [0.13 * k, y + q * 1.28, 0], 0.0016, '#eef0e6', 0.2, 3);
+    }
+  },
   popelnice(S, b = '#2f5a35') {
     const t = '#24282a';
     // tělo se dolů zužuje

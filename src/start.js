@@ -68,6 +68,7 @@ async function start() {
   zelenData();
   doplnkyData();
   letakData();
+  tenisData();
   hrbitovData();
   scene = new THREE.Scene();
   scene.fog = new THREE.Fog(0xffffff, 700, 2600);
@@ -309,6 +310,11 @@ async function start() {
     bodBlizko,
     basket,
     fotbal,
+    tenis: tenisHraj,
+    TEN_P,
+    tenRaketa,
+    tenB,
+    tenUV,
     baba,
     houpani,
     sklouznout,
