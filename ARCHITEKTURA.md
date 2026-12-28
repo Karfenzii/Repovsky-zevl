@@ -82,6 +82,10 @@ three.js r147 (UMD z CDN), bez enginu. Uživatel hraje na počítači se slabou 
 - `MOHUP` v `most.js` zvedá most i lávku o metr (ve skutečnosti je rovný). `skokKrok` v `jizda.js` auto odlepí jen na mostě, když vozovka klesá rychleji než volný pád; let je `hra.sk`, ve vzduchu se neřídí. Test: `node tests/run.mjs skok`.
 - Úkol „Skok přes Klenici“ je celý v `src/skok.js` (číslo 20, mimo řadu). Po dobu úkolu drží `uzavirka()` provoz mimo úsek silnice; R vrací na start (`ZAK[i].navrat`). Rekord `postup.rek.skok` v metrech platí i pro volný skok. Test: `node tests/run.mjs ukol_skok`.
 - Nový úkol v samostatném modulu: `UKOLY[číslo]`, `ODEMK[číslo]`, `SEZNAM.push(číslo)`, `ZAK[číslo]` s `od: [x, z]` (začátek) a `auto: 1`, když se začíná v autě; `rek()` vrátí text rekordu do okna.
+## Guláš u ohniště (`src/gulas.js`)
+- Úkol 22 „Guláš u ohniště“: kotlíky stojí na `GUL_K` (první nad ohništěm z `park.js`), stolek poroty na `GUL_S` v osách terasy. Fáze `m.f`: 0 cesta k ohništi, 1 vaření, 2 cesta s talířem, 3 porota. Vše v jedné skupině `gulV`, postaví se s první soutěží a mimo ni se nekreslí.
+- `hra.mise.va` je hra s velkými tlačítky mimo halu: `tovHra()` v `haly.js` ji bere stejně jako `dum.hra` (`klavesa`, `start`) a `kameraKrok` jí předá kameru (`kamera`). Pohyb po tu dobu drží `h.akt`.
+- Body: suroviny (`GUL_P`, `GUL_OK`), oheň v poli `GUL_O` a míchání, každé do 10; hvězdy `GUL_HV`, rekord `postup.rek.gulas`. Test: `node tests/run.mjs gulas gulas_mob`.
 
 ## Hlas (`src/hlas.js`)
 - Mikrofon se zapíná jen kliknutím, mluví se držením Q nebo tlačítka, případně volně s bránou. V tichu a bez hráče v doslechu se neposílá nic.

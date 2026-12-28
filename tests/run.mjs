@@ -90,6 +90,8 @@ const T={
  multi10:[/deset hráčů true/,/snímek true/,/data true/,/pohyb plynulý true/,/jména true/,/výpadek a návrat true/,/odchod true/],
  nohy:[/nohy drží true/],
  novacek:[/haly true/,/zadání jasné true/,/rada znovu true/,/proč neúspěch true/,/na náves true/,/okna mají zpět true/],
+ gulas:[/nabídka true/,/pozvánka true zadání true/,/tlačítka se nekryjí true/,/brzy nepustí true/,/uvařeno true/,/porota true/,/konec true/,/neúspěch true/,/zrušení true/],
+ gulas_mob:[/nabídka true/,/pozvánka true zadání true/,/tlačítka se nekryjí true/,/brzy nepustí true/,/uvařeno true/,/porota true/,/konec true/,/neúspěch true/,/zrušení true/],
  ukol_skok:[/nabídka true/,/zadání true/,/R na start true/,/první true/,/pomalu true/,/konec true/,/provoz nevadí true/,/provoz jede true/,/neúspěch true/],
  ukol_balik:[/^0 Hotovo/m,/konec true/],ukol_fotbal:[/^1 Hotovo/m,/konec true/],ukol_prejezd:[/^2 Hotovo/m,/konec true/],ukol_okruh:[/^3 Hotovo/m,/konec true/]};
 const chce=process.argv.slice(2),F=(chce.length?chce:Object.keys(T)).slice();const CS=D+'/out/casy.json';let casy={};try{casy=JSON.parse(fs.readFileSync(CS))}catch{}F.sort((a,b)=>(casy[b]??1e9)-(casy[a]??1e9)); // nejdelší první, ať na konci nečeká jedno vlákno

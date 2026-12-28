@@ -490,6 +490,15 @@ const ZVUKY = {
       for (let i = 0; i < 7; i++) zvTon(H, zvR(900, 2700), i * zvR(0.02, 0.055), 0, 0.24, 0.022, 'triangle');
     },
   ],
+  // přísada do horkého sádla
+  syci: [
+    1.3,
+    0.2,
+    3,
+    'svet',
+    26,
+    H => (zvSum(H, 0, 0.5, 0.26, 0.16, 'highpass', 3200, 0.6, 5200, 0.03), zvSum(H, 0, 0.3, 0.14, 0.1, 'bandpass', 900, 0.8)),
+  ],
   bzuk: [0.5, 0.2, 5, 'ui', 0, H => [0, 0.16].forEach(a => zvTon(H, 150, a, 0.09, 0.42, 0.02, 'square', 0, 0.006))],
   strih: [
     0.7,

@@ -347,6 +347,11 @@ function poza(o, kl, f, a, r, d, s, ge, N) {
       R(0, gw, 0.95, 0.55 + 0.03 * S(gt * 2.3), 0.05, 0.4);
       hy2 = -0.3 * gw;
     }
+    // míchá vařečkou v kotlíku
+    if (ge.k == 'micha') {
+      R(1, gw, 0.92 + 0.12 * S(gt * 5.5), 0.5 + 0.16 * Math.cos(gt * 5.5), 0.02 + 0.08 * S(gt * 5.5), 0.3);
+      hy2 = -0.26 * gw;
+    }
     // drží kornout pod tryskou
     if (ge.k == 'drzi') {
       R(1, gw, 0.95, 0.62, 0.08, 0.25);

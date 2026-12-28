@@ -172,4 +172,7 @@ function podejKrok(dt) {
   }
 }
 // póza hráče, který něco nese nebo si bere
-const neseG = h => h.ge || (h.pod ? h.pod.ge : dum ? (h.pul ? (h.sed ? PIVS : PIVG) : null) : h.zmr > 0 && !h.akt ? ZMRG : null);
+const neseG = h =>
+    h.ge ||
+    (h.pod ? h.pod.ge : dum ? (h.pul ? (h.sed ? PIVS : PIVG) : null) : h.mise?.nese ? NESG : h.zmr > 0 && !h.akt ? ZMRG : null),
+  NESG = { k: 'nese', T: 1e9, t: 1 };

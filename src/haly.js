@@ -975,6 +975,8 @@ function haTlac(L, P) {
 }
 // krátká odezva uprostřed obrazu; druh: ok, zle, info
 let haHlT = 0;
+// hra s velkými tlačítky: práce v hale, nebo vaření v parku
+const tovHra = () => dum?.hra || hra?.mise?.va;
 function haHlas(t, druh = 'ok', s = 0.9) {
   const e = $('tovh');
   e.textContent = t;
@@ -989,13 +991,13 @@ function haHlas(t, druh = 'ok', s = 0.9) {
 }
 function haHud(dt) {
   // než se hra rozjede, je zadání velké nad tlačítky
-  document.body.classList.toggle('zadani', dum?.hra?.start > 0);
+  document.body.classList.toggle('zadani', tovHra()?.start > 0);
   if (haHlT > 0 && (haHlT -= dt) <= 0) $('tovh').hidden = true;
-  if (!dum?.hra && haTl) haTlac();
-  if (!dum?.hra && !$('tovh').hidden) $('tovh').hidden = true;
+  if (!tovHra() && haTl) haTlac();
+  if (!tovHra() && !$('tovh').hidden) $('tovh').hidden = true;
 }
 function haInit() {
-  const kl_ = k => dum?.hra && $('pan').hidden && !hra.pauza && dum.hra.klavesa?.(k);
+  const kl_ = k => tovHra() && $('pan').hidden && !hra.pauza && tovHra().klavesa?.(k);
   $('tov').onpointerdown = e => {
     const b = e.target.closest('[data-k]');
     if (!b) return;
@@ -1013,7 +1015,7 @@ function haInit() {
   addEventListener(
     'keydown',
     e => {
-      if (!dum?.hra || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (!tovHra() || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
       if (kl_(e.code)) {
         e.preventDefault();
         e.stopImmediatePropagation();

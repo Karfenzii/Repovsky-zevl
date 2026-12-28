@@ -242,6 +242,7 @@ function pruhled(x, y, z, a, b, c, prisne) {
 }
 function kameraKrok(dt, X, Z) {
   if (dum) return rdKamera(dt, X, Z);
+  if (hra.mise?.va?.kamera) return hra.mise.va.kamera();
   const h = hra,
     au = h.au,
     kam = au?.userData.l > 6,

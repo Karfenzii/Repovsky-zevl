@@ -1513,6 +1513,7 @@ function bodBlizko() {
       ...PRUZ.map((q, i) => [q[0], q[1], 0.8, i ? 'na pejska' : 'na koníka', () => dt_(() => pruzina(i)), 1]),
       [87.1, -53.2, 2, 'na kolotoč', () => dt_(kolotoc), 1],
       [91, -56, 2.2, 'hrát s dětmi na babu', () => dt_(baba), 1],
+      gulBod(),
     );
   let o = null,
     m = 1;
