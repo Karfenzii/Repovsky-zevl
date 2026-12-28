@@ -497,7 +497,7 @@ function hraFyz(dt) {
   ukolKrok(dt, X, Z);
   // radar na návsi
   h.rad -= dt;
-  if (h.au && h.rad < 0 && Math.abs(h.v) * 3.6 > 58 && naCeste(X, Z) && Math.hypot(X - 118, Z - 15) < 35) {
+  if (h.au && h.rad < 0 && !h.mise?.z?.zavod && Math.abs(h.v) * 3.6 > 58 && naCeste(X, Z) && Math.hypot(X - 118, Z - 15) < 35) {
     h.rad = 25;
     h.blesk = 1;
     const p = -penize(-200, 'Pokuta z radaru na návsi');

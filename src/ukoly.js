@@ -7,6 +7,7 @@ function ukol(i) {
     return zprava(rod('Pil', 'Pila') + ' jsi, řídit nemůžeš. Vyspi se na Rku.', 5);
   }
   if (!UKOLY[i] || zamceno(i)) return;
+  if (ZAK[i]?.smi && !ZAK[i].smi()) return;
   // práce v hale začíná rovnou tam, kde hráč stojí
   if (!(dum?.hala && dum.zak == i)) rdVen();
   pocUdal('u', UKOLY[i][0]);
@@ -295,4 +296,5 @@ function konecUkolu(ok, t) {
   panelCeka();
   if (t2) $('pu').insertAdjacentHTML('afterbegin', t2);
   if (m.al) doplnAlbum();
+  m.z?.vysledky?.();
 }

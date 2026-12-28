@@ -153,6 +153,11 @@ three.js r147 (UMD z CDN), bez enginu. Uživatel hraje na počítači se slabou 
 - Kreslí se nejvýš 12 nejbližších, ostatní jsou na mapce. S hráči nejsou srážky. Hodina, provoz a obyvatelé jsou u každého vlastní.
 - Na zprávy (`sitPosli`, `sitNa`) se nespoléhej, mohou se ztratit nebo být zakázané; co musí dojít, patří do `sitPole`.
 - Zkouší se přes `tests/_mistnost.cjs` (náhradní místnost, zpoždění, ztráta, zlomyslní hráči; návod v záhlaví): `node tests/run.mjs multi multi_mobil`.
+## Závod s kamarády (`src/zavod.js`)
+- Úkol číslo 21, mimo řadu jako skok. Server ani místnost o něm neví: každý posílá v poli `zv` jen svůj stav (popis v záhlaví), pořadí a výsledky si počítá každý sám z polohy ostatních. Starší klient pole přeskočí.
+- Start: hodiny hráčů se neporovnávají. Pořadatel každou sekundu opakuje, kolik zbývá, platí nejdřívější odhad. Čas jede podle skutečných hodin, takže pauza ho nezastaví.
+- Jezdce určuje `kdo`, ne číslo hráče; to se po výpadku mění. Po dobu závodu jsou cizí auta vyndaná z `auta` (`zavodProvoz`), protože je má každý jiná; vrátí je `konec()`.
+- `ZAK[i].smi()` je nepovinná podmínka zakázky, `ZAK[i].vysledky()` doplní okno po konci. Zkouška: `node tests/run.mjs zavod zavod_mobil`.
 ## Server (`server/worker.js`, `src/ws.js`)
 - `mistnostWS()` má stejná volání jako místnost na claude.ai. Kód party je v adrese (`#parta=`) a v `sklad` pod `parta`. Nasazení a zkoušky popisuje `server/README.md`.
 ## Pravidla

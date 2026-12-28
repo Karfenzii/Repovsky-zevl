@@ -4,6 +4,7 @@
 // p = celá čísla v poměrech SIT_P: [čas ms, stav, x, y, z, otočení, rychlost, póza, běh, hlava, předklon, náklon, volant, kolébání, brzda],
 //     všechno absolutní, nuly na konci se vynechají (chůze kolem 45 B). Při stání se neposílá nic.
 // o = odkopnuté popelnice, popis v popelnice.js
+// zv = závod s kamarády, popis v zavod.js
 // i = [pauza, opilost 0-3, drží 0 nic 1 cigáro 2 pivo, druh vozu, uvnitř]
 // Co přijde od ostatních, je nedůvěryhodné: projde jen sitVzor, sitCele a avatarOver.
 const SIT_V = 1,
@@ -278,8 +279,10 @@ function sitPrijmi(q) {
     h.zN = P.z[0];
   }
   // kdy zpráva opravdu přišla, i když na ni stránka neměla hned čas
-  const d = Date.now() - q.updatedAt;
-  sitMereni(h, p, t - (d > 0 && d < 2000 ? d : 0));
+  const d = Date.now() - q.updatedAt,
+    kdy = t - (d > 0 && d < 2000 ? d : 0);
+  zavodCti(h, P.zv, kdy);
+  sitMereni(h, p, kdy);
   return novy;
 }
 // zařadí měření; off je nejmenší pozorovaný rozdíl hodin (jeho a mých), jit kolísání doručení, mez rozestup měření

@@ -535,6 +535,7 @@ function hraciOtevri(on = !hraciOkno) {
     gestaOtevri(false);
     $('sitp').replaceChildren(
       hraciEl('button', { className: 'zav', textContent: 'Zavřít', onclick: () => hraciOtevri(false) }),
+      hraciEl('button', { id: 'sitzv', textContent: 'Vyhlásit závod', onclick: () => (hraciOtevri(false), ukol(ZAV_I)) }),
       hraciEl('h2', { textContent: 'Řekni ostatním' }),
       hraciEl(
         'div',
@@ -653,6 +654,7 @@ function hraciStav() {
 }
 function hraciInit() {
   sitNa('zprava', hraciZprava);
+  zavodInit();
   sitStavNa(hraciStav);
   $('hhr').onclick = e => {
     hraciOtevri();
